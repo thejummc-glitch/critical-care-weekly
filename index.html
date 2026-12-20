@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical Care Weekly - Teaching &amp; Simulation for Trainees</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="brand">CRITICAL CARE WEEKLY<small>LEARN. SIMULATE. MASTER.</small></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1>One new ICU learning module, every Monday.</h1>
+<p class="lead">Case-based teaching and interactive simulation for doctors, nurses, paramedics and students of every background. Authored by Dr. Thejeswini Mahadevaiah, Critical Care Medicine consultant and teacher.</p>
+</div></section>
+<div class="wrap">
+<div id="latest"></div>
+<div class="card"><h2>THE 20-WEEK CURRICULUM</h2>
+<div class="grid">
+<div class="topic"><b>01</b>ACLS algorithms</div>
+<div class="topic"><b>02</b>BLS &amp; CPR quality</div>
+<div class="topic"><b>03</b>Trauma &amp; ATLS principles</div>
+<div class="topic"><b>04</b>Sepsis &amp; septic shock</div>
+<div class="topic"><b>05</b>Mechanical ventilation</div>
+<div class="topic"><b>06</b>ARDS &amp; proning</div>
+<div class="topic"><b>07</b>Point-of-care ultrasound</div>
+<div class="topic"><b>08</b>Basic critical care echo</div>
+<div class="topic"><b>09</b>ECMO &amp; CRRT</div>
+<div class="topic"><b>10</b>Antibiotics &amp; stewardship</div>
+<div class="topic"><b>11</b>Shock states &amp; vasopressors</div>
+<div class="topic"><b>12</b>Airway &amp; RSI</div>
+<div class="topic"><b>13</b>Acid-base &amp; electrolytes</div>
+<div class="topic"><b>14</b>Neurocritical care</div>
+<div class="topic"><b>15</b>Toxicology</div>
+<div class="topic"><b>16</b>Acute kidney injury</div>
+<div class="topic"><b>17</b>GI emergencies &amp; liver failure</div>
+<div class="topic"><b>18</b>Obstetric critical care</div>
+<div class="topic"><b>19</b>Pediatric &amp; neonatal emergencies</div>
+<div class="topic"><b>20</b>End-of-life, ethics &amp; communication</div>
+</div></div>
+<div class="card"><h2>MODULE ARCHIVE</h2><ul class="archive" id="archive"><li>Modules will appear here every Monday.</li></ul></div>
+</div>
+<footer class="site"><div class="wrap">Critical Care Weekly. Educational content only - always follow your local protocols and guidelines. References drawn from AHA, ILCOR, SCCM, ATS, IDSA, ESICM and WFSICCM sources.</div></footer>
+<script>
+fetch('modules/modules.json').then(r=>r.json()).then(d=>{
+ const m=(d.modules||[]).slice();
+ if(m.length){
+  const l=m[0];
+  document.getElementById('latest').innerHTML='<div class="card latest"><span class="topic">'+l.topic+'</span><h2>'+l.title+'</h2><div class="date">'+l.date+' &middot; Module '+m.length+'</div><p>'+l.summary+'</p><a class="btn" href="modules/'+l.file+'">Open this week's module</a></div>';
+  document.getElementById('archive').innerHTML=m.map(x=>'<li><span class="date">'+x.date+' &middot; '+x.topic+'</span><b><a href="modules/'+x.file+'">'+x.title+'</a></b><span>'+x.summary+'</span></li>').join('');
+ } else { document.getElementById('latest').innerHTML='<div class="card latest"><span class="topic">STARTING SOON</span><h2>The first module publishes this Monday</h2><p>New modules go live every Monday at 12:50 AM IST. Bookmark this page and check back.</p></div>'; }
+}).catch(()=>{});
+</script>
+</body></html>
