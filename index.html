@@ -2,54 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Critical Care Weekly - Teaching &amp; Simulation for Trainees</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1b2a">
+<title>Critical Care Weekly — Simulation Academy</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site"><div class="wrap">
-<div class="brand">CRITICAL CARE WEEKLY<small>LEARN. SIMULATE. MASTER.</small></div>
+  <div class="brand">CRITICAL CARE WEEKLY<small>LEARN. SIMULATE. MASTER.</small></div>
+  <nav><a href="#library">Simulation library</a><a href="#curriculum">Curriculum</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
-<h1>One new ICU learning module, every Monday.</h1>
-<p class="lead">Case-based teaching and interactive simulation for doctors, nurses, paramedics and students of every background. Authored by Dr. Thejeswini Mahadevaiah, Critical Care Medicine consultant and teacher.</p>
+  <p class="eyebrow">DM CRITICAL CARE · SIMULATION ACADEMY</p>
+  <h1>Practise decisions.<br>Build clinical confidence.</h1>
+  <p class="lead">A growing collection of case-based teaching and interactive ICU simulations, curated by Dr. Thejeswini Mahadevaiah.</p>
+  <a class="primary" href="#library">Explore simulation library ↓</a>
 </div></section>
-<div class="wrap">
-<div id="latest"></div>
-<div class="card"><h2>THE 20-WEEK CURRICULUM</h2>
-<div class="grid">
-<div class="topic"><b>01</b>ACLS algorithms</div>
-<div class="topic"><b>02</b>BLS &amp; CPR quality</div>
-<div class="topic"><b>03</b>Trauma &amp; ATLS principles</div>
-<div class="topic"><b>04</b>Sepsis &amp; septic shock</div>
-<div class="topic"><b>05</b>Mechanical ventilation</div>
-<div class="topic"><b>06</b>ARDS &amp; proning</div>
-<div class="topic"><b>07</b>Point-of-care ultrasound</div>
-<div class="topic"><b>08</b>Basic critical care echo</div>
-<div class="topic"><b>09</b>ECMO &amp; CRRT</div>
-<div class="topic"><b>10</b>Antibiotics &amp; stewardship</div>
-<div class="topic"><b>11</b>Shock states &amp; vasopressors</div>
-<div class="topic"><b>12</b>Airway &amp; RSI</div>
-<div class="topic"><b>13</b>Acid-base &amp; electrolytes</div>
-<div class="topic"><b>14</b>Neurocritical care</div>
-<div class="topic"><b>15</b>Toxicology</div>
-<div class="topic"><b>16</b>Acute kidney injury</div>
-<div class="topic"><b>17</b>GI emergencies &amp; liver failure</div>
-<div class="topic"><b>18</b>Obstetric critical care</div>
-<div class="topic"><b>19</b>Pediatric &amp; neonatal emergencies</div>
-<div class="topic"><b>20</b>End-of-life, ethics &amp; communication</div>
-</div></div>
-<div class="card"><h2>MODULE ARCHIVE</h2><ul class="archive" id="archive"><li>Modules will appear here every Monday.</li></ul></div>
-</div>
-<footer class="site"><div class="wrap">Critical Care Weekly. Educational content only - always follow your local protocols and guidelines. References drawn from AHA, ILCOR, SCCM, ATS, IDSA, ESICM and WFSICCM sources.</div></footer>
-<script>
-fetch('modules/modules.json').then(r=>r.json()).then(d=>{
- const m=(d.modules||[]).slice();
- if(m.length){
-  const l=m[0];
-  document.getElementById('latest').innerHTML='<div class="card latest"><span class="topic">'+l.topic+'</span><h2>'+l.title+'</h2><div class="date">'+l.date+' &middot; Module '+m.length+'</div><p>'+l.summary+'</p><a class="btn" href="modules/'+l.file+'">Open this week's module</a></div>';
-  document.getElementById('archive').innerHTML=m.map(x=>'<li><span class="date">'+x.date+' &middot; '+x.topic+'</span><b><a href="modules/'+x.file+'">'+x.title+'</a></b><span>'+x.summary+'</span></li>').join('');
- } else { document.getElementById('latest').innerHTML='<div class="card latest"><span class="topic">STARTING SOON</span><h2>The first module publishes this Monday</h2><p>New modules go live every Monday at 12:50 AM IST. Bookmark this page and check back.</p></div>'; }
-}).catch(()=>{});
-</script>
-</body></html>
+<main class="wrap">
+<section class="card" id="library">
+  <div class="section-head"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h2>Simulation app library</h2><p class="muted">Open an app already added to this website, or load an app file from your device.</p></div><span class="count" id="appCount">0 apps</span></div>
+  <div class="upload-panel">
+    <div><h3>Add a simulation you created</h3><p class="muted">Import standalone <strong>.html</strong> simulation files, or a <strong>.json</strong> bundle exported from this library. The app opens inside this page.</p></div>
+    <div class="actions">
+      <label class="primary file-button" for="appFiles">＋ Load simulation app</label>
+      <input id="appFiles" type="file" accept=".html,.htm,.json,text/html,application/json" multiple>
+      <button class="secondary" id="exportLibrary" type="button">Export my library</button>
+    </div>
+    <p class="small muted" id="uploadStatus" role="status">Files you load are saved only in this browser on this device. They are not uploaded to the public website.</p>
+  </div>
+  <div id="appGrid" class="app-grid"><div class="empty-state"><div class="empty-icon">＋</div><h3>Your simulation library is ready</h3><p>Load an HTML simulation from your device to add it here. Your existing apps will appear as launchable cards.</p></div></div>
+  <div class="publish-note"><strong>Want students to access an app?</strong> Loading it here is a private local preview. To publish it for everyone, add the app file to the GitHub repository and register it in the website's module list. Faculty review should happen before student release. <a href="https://github.com/thejummc-glitch/critical-care-weekly" target="_blank" rel="noopener">Open the GitHub project ↗</a></div>
+</section>
+<section class="card" id="curriculum">
+  <p class="eyebrow">20-WEEK LEARNING ROADMAP</p><h2>Core curriculum</h2>
+  <div class="grid">
+  <div class="topic"><b>01</b>ACLS algorithms</div>
+  <div class="topic"><b>02</b>BLS & CPR quality</div>
+  <div class="topic"><b>03</b>Trauma & ATLS principles</div>
+  <div class="topic"><b>04</b>Sepsis & septic shock</div>
+  <div class="topic"><b>05</b>Mechanical ventilation</div>
+  <div class="topic"><b>06</b>ARDS & proning</div>
+  <div class="topic"><b>07</b>Point-of-care ultrasound</div>
+  <div class="topic"><b>08</b>Basic critical care echo</div>
+  <div class="topic"><b>09</b>ECMO & CRRT</div>
+  <div class="topic"><b>10</b>Antibiotics & stewardship</div>
+  <div class="topic"><b>11</b>Shock states & vasopressors</div>
+  <div class="topic"><b>12</b>Airway & RSI</div>
+  <div class="topic"><b>13</b>Acid-base & electrolytes</div>
+  <div class="topic"><b>14</b>Neurocritical care</div>
+  <div class="topic"><b>15</b>Toxicology</div>
+  <div class="topic"><b>16</b>Acute kidney injury</div>
+  <div class="topic"><b>17</b>GI emergencies & liver failure</div>
+  <div class="topic"><b>18</b>Obstetric critical care</div>
+  <div class="topic"><b>19</b>Pediatric & neonatal emergencies</div>
+  <div class="topic"><b>20</b>End-of-life, ethics & communication</div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap">Critical Care Weekly · Educational content only. Follow local protocols and current guidelines. Simulation apps require faculty review before formal teaching use.</div></footer>
+<div class="viewer" id="viewer" aria-hidden="true"><div class="viewer-bar"><div><strong id="viewerTitle">Simulation</strong><span id="viewerInfo" class="muted"></span></div><button id="closeViewer" class="secondary" type="button">Close app ✕</button></div><iframe id="appFrame" title="Simulation app" sandbox="allow-scripts allow-forms allow-modals allow-downloads"></iframe></div>
+<script src="assets/library.js"></script>
+</body>
+</html>
