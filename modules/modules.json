@@ -1,3 +1,19 @@
 {
-  "modules": []
+  "modules": [
+    {
+      "id": "m01-adult-als-vf-pvt",
+      "topic": "ACLS algorithms",
+      "title": "Adult Advanced Life Support: pulseless VF/pVT",
+      "date": "2026-12-28",
+      "length": 1,
+      "file": "01-adult-als-vf-pvt.html",
+      "summary": "Interactive adult in-hospital shockable cardiac-arrest simulation with decision feedback, theory, viva, MCQs, OSCE rubric and faculty review checklist.",
+      "status": "faculty-review-draft",
+      "guideline": "2025 AHA CPR & ECC Guidelines — Part 9 Adult Advanced Life Support",
+      "references": [
+        "https://doi.org/10.1161/CIR.0000000000001376",
+        "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"
+      ]
+    }
+  ]
 }
